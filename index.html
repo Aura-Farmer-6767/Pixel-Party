@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#183c4a" />
+  <title>Pixel Party — Instant Arcade</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .game-window { width: min(1180px, 100%); }
+    .topbar-actions { display: flex; align-items: center; gap: 22px; }
+    .shop-button { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 10px 13px; font: 700 11px monospace; letter-spacing: .08em; cursor: pointer; }
+    .shop-button::before { content: '⌂'; color: var(--blue); font-size: 18px; line-height: 10px; }
+    .shop-button:hover { background: var(--blue); color: #fff; }
+    .shop-button:hover::before { color: var(--yellow); }
+    .shop-screen { position: fixed; inset: 0; z-index: 20; display: none; overflow: auto; background: var(--cream); padding: 34px max(22px, calc((100% - 1100px) / 2)); }
+    .shop-screen.open { display: block; }
+    .shop-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+    .shop-header h2 { margin: 0; font-size: 42px; letter-spacing: -.06em; }
+    .home-button { border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 11px 14px; font: 700 11px monospace; letter-spacing: .08em; cursor: pointer; }
+    .home-button::before { content: '⌂'; color: var(--blue); font-size: 18px; margin-right: 7px; vertical-align: -2px; }
+    .shop-shelves { display: grid; gap: 28px; }
+    .shelf { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 22px 18px 30px; background: #d9f1f0; border: 1px solid #b8d6d2; box-shadow: inset 0 -12px 0 #704932; }
+    .shelf::after { content: ''; position: absolute; left: 0; right: 0; bottom: 10px; height: 5px; background: #a46a43; }
+    .shop-item { position: relative; z-index: 1; min-height: 135px; padding: 16px 12px 12px; text-align: center; background: var(--paper); border: 1px solid var(--line); cursor: pointer; }
+    .shop-item:hover, .shop-item.selected { border-color: var(--blue); box-shadow: 4px 4px 0 rgba(54,124,155,.18); }
+    .shop-item.powerup-selected { border-color: var(--yellow); box-shadow: 4px 4px 0 rgba(246,199,71,.28); }
+    .shop-item.owned::after { content: 'OWNED'; position: absolute; top: 7px; right: 7px; color: var(--green); font: 700 9px monospace; }
+    .shop-item.selected::before { content: 'EQUIPPED'; position: absolute; top: 7px; left: 7px; color: var(--blue); font: 700 9px monospace; }
+    .shop-coins { color: var(--brown); font: 700 13px monospace; letter-spacing: .06em; margin-top: 8px; }
+    .shop-item .item-icon { display: block; margin: 0 auto 9px; font-size: 38px; }
+    .shop-item strong { display: block; font: 700 12px monospace; letter-spacing: .06em; }
+    .shop-item span { display: block; margin-top: 7px; color: var(--blue); font: 700 11px monospace; }
+    @media(max-width:600px) { .shelf { grid-template-columns: repeat(2, 1fr); } .shop-header h2 { font-size: 32px; } }
+  </style>
+</head>
+<body>
+  <div class="pixel-sky"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Pixel Party home">
+      <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+      <span>PIXEL PARTY</span>
+    </a>
+    <div class="topbar-actions"><button class="shop-button" type="button" aria-label="Open shop">SHOP</button><div class="status-pill"><i></i> READY TO PLAY</div></div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">DANIEL'S DROP-IN ARCADE</div>
+        <h1>Pick a game.<br /><em>Press play.</em></h1>
+        <p>No waiting rooms. No ads. No accounts. Just three quick games built for your next high score.</p>
+        <a class="primary-button" href="#games">CHOOSE YOUR GAME <span>↓</span></a>
+      </div>
+      <div class="hero-scene" aria-hidden="true">
+        <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+        <div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+        <div class="grass-line"></div><div class="dirt-line"></div>
+        <div class="hero-cube cube-blue">◆</div><div class="hero-cube cube-yellow">★</div>
+        <div class="hero-cube cube-green">+</div>
+      </div>
+    </section>
+
+    <section class="section-heading" id="games">
+      <div><span class="eyebrow">THE ARCADE</span><h2>Choose your challenge</h2></div>
+      <span class="key-hint">3 GAMES · 0 INTERRUPTIONS</span>
+    </section>
+
+    <section class="game-grid">
+      <article class="game-card featured" data-game="geometry">
+        <div class="card-art geometry-art"><div class="art-sun"></div><div class="art-ground"></div><div class="art-cube">◆</div><div class="art-spike"></div></div>
+        <div class="card-body"><div class="card-top"><span class="game-number">01 / RUNNER</span><span class="dot green"></span></div><h3>Geometry Dash</h3><p>Jump the spikes, chase the beat, and clear every level.</p><button class="play-button" data-open="geometry">PLAY NOW <span>→</span></button></div>
+      </article>
+      <article class="game-card" data-game="subway">
+        <div class="card-art subway-art"><div class="tunnel-line one"></div><div class="tunnel-line two"></div><div class="rail rail-left"></div><div class="rail rail-right"></div><div class="train"><span></span><span></span><span></span></div></div>
+        <div class="card-body"><div class="card-top"><span class="game-number">02 / ENDLESS</span><span class="dot yellow"></span></div><h3>Subway Surfers</h3><p>Dodge the trains, grab coins, and see how long you can run.</p><button class="play-button" data-open="subway">PLAY NOW <span>→</span></button></div>
+      </article>
+      <article class="game-card" data-game="block">
+        <div class="card-art block-art"><div class="mini-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>+250</b></div>
+        <div class="card-body"><div class="card-top"><span class="game-number">03 / PUZZLE</span><span class="dot blue"></span></div><h3>Block Blast</h3><p>Place the shapes, clear the lines, and beat your best score.</p><button class="play-button" data-open="block">PLAY NOW <span>→</span></button></div>
+      </article>
+    </section>
+
+    <section class="why-strip"><span class="shield">✓</span><div><strong>BUILT FOR INSTANT FUN</strong><span>Fast load · Keyboard + touch controls · Your score stays on this device</span></div><span class="pixel-arrow">✦</span></section>
+  </main>
+
+  <div class="modal" id="gameModal" aria-hidden="true"><div class="modal-backdrop" data-close></div><section class="game-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="window-bar"><span class="window-lights"><i></i><i></i><i></i></span><span id="modalTitle">GAME</span><button class="close-button" data-close aria-label="Close game">×</button></div><div class="game-panel"><div class="game-meta"><div><span class="eyebrow" id="gameTag">READY</span><h2 id="gameName">Game</h2></div><div class="score-box"><span id="scoreLabel">SCORE</span><strong id="scoreValue">0</strong></div></div><div class="canvas-wrap"><canvas id="gameCanvas" width="900" height="500"></canvas><div class="game-message" id="gameMessage"><strong>READY?</strong><span id="messageHint">Press play to start</span><button id="startButton" class="primary-button">START GAME <span>→</span></button></div></div><div class="controls" id="controls">SPACE / TAP TO JUMP</div></div></section></div>
+  <section class="shop-screen" id="shopScreen" aria-hidden="true"><div class="shop-header"><div><span class="eyebrow">PIXEL PARTY MARKET</span><h2>SHOP</h2><div class="shop-coins" id="shopCoins">POINTS: 0</div></div><button class="home-button" id="homeButton" type="button">HOME</button></div><div class="shop-shelves"><div class="shelf"><div class="shop-item selected" data-item="blue-skin" data-price="0"><span class="item-icon">🟦</span><strong>BLUE SKIN</strong><span>FREE</span></div><div class="shop-item" data-item="gold-skin" data-price="250"><span class="item-icon">🟨</span><strong>GOLD SKIN</strong><span>250 POINTS</span></div><div class="shop-item" data-item="ninja" data-price="400"><span class="item-icon">🥷</span><strong>NINJA</strong><span>400 POINTS</span></div><div class="shop-item" data-item="robot" data-price="600"><span class="item-icon">🤖</span><strong>ROBOT</strong><span>600 POINTS</span></div></div><div class="shelf"><div class="shop-item" data-item="space-skin" data-price="750"><span class="item-icon">🟪</span><strong>SPACE SKIN</strong><span>750 POINTS</span></div><div class="shop-item" data-item="knight" data-price="850"><span class="item-icon">🛡️</span><strong>KNIGHT</strong><span>850 POINTS</span></div><div class="shop-item" data-item="gem-skin" data-price="950"><span class="item-icon">💎</span><strong>GEM SKIN</strong><span>950 POINTS</span></div><div class="shop-item" data-item="star-hero" data-price="1000"><span class="item-icon">⭐</span><strong>STAR HERO</strong><span>1000 POINTS</span></div></div></div></section>
+  <footer><span>PIXEL PARTY © 2026</span><span>MADE FOR QUICK BREAKS <b>◆</b></span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
